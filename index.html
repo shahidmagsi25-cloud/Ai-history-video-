@@ -2,342 +2,275 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08111f">
-<title>AI History Studio</title>
-
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #08111f;
-  color: #ffffff;
-}
-
-header {
-  padding: 20px;
-  background: #101e31;
-  border-bottom: 1px solid #263b55;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-header h2 {
-  color: #55b5ff;
-  font-size: 19px;
-}
-
-.status {
-  color: #56d6a0;
-  font-size: 12px;
-}
-
-.container {
-  max-width: 1000px;
-  margin: auto;
-  padding: 18px;
-}
-
-.hero {
-  background: linear-gradient(135deg,#173b5c,#101e31);
-  padding: 25px;
-  border-radius: 18px;
-  margin-bottom: 25px;
-}
-
-.hero h1 {
-  font-size: 27px;
-  margin-bottom: 10px;
-}
-
-.hero p {
-  color: #b3c5d9;
-  line-height: 1.6;
-}
-
-.time {
-  color: #55b5ff;
-  margin-top: 18px;
-  font-size: 23px;
-  font-weight: bold;
-}
-
-.section-title {
-  margin: 25px 0 15px;
-  font-size: 19px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 12px;
-}
-
-.card {
-  background: #101e31;
-  border: 1px solid #263b55;
-  border-radius: 14px;
-  padding: 18px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.card:hover {
-  border-color: #55b5ff;
-  transform: translateY(-2px);
-}
-
-.card .icon {
-  font-size: 28px;
-}
-
-.card h3 {
-  margin: 12px 0 6px;
-  font-size: 15px;
-}
-
-.card p {
-  color: #9bb0c9;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.panel {
-  background: #101e31;
-  border: 1px solid #263b55;
-  border-radius: 15px;
-  padding: 18px;
-  margin-top: 18px;
-}
-
-.panel h3 {
-  margin-bottom: 14px;
-}
-
-input, select {
-  width: 100%;
-  padding: 13px;
-  margin-bottom: 12px;
-  border-radius: 9px;
-  border: 1px solid #314863;
-  background: #081626;
-  color: white;
-  outline: none;
-}
-
-button {
-  background: #1687ce;
-  color: white;
-  border: none;
-  border-radius: 9px;
-  padding: 13px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.primary {
-  width: 100%;
-}
-
-button:hover {
-  background: #267fba;
-}
-
-.settings {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 10px;
-}
-
-.setting {
-  background: #172a43;
-  padding: 13px;
-  border-radius: 10px;
-}
-
-.setting small {
-  display: block;
-  color: #9bb0c9;
-  margin-bottom: 5px;
-}
-
-.setting b {
-  font-size: 13px;
-}
-
-.message {
-  color: #56d6a0;
-  font-size: 13px;
-  margin-top: 12px;
-}
-
-footer {
-  text-align: center;
-  color: #8298b1;
-  padding: 30px 10px;
-  font-size: 12px;
-}
-
-@media(max-width:400px) {
-  .hero h1 {font-size:23px;}
-  .container {padding:12px;}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>AI History Studio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #080d18;
+      color: #eef3ff;
+    }
+    header {
+      padding: 20px;
+      background: #101a2b;
+      border-bottom: 1px solid #26364d;
+    }
+    header h1 { margin: 0; color: #55b8ff; }
+    header p { color: #a9bad0; margin-bottom: 0; }
+    main { max-width: 950px; margin: auto; padding: 18px; }
+    .hero {
+      padding: 25px;
+      border-radius: 16px;
+      background: linear-gradient(135deg,#142b49,#101a2b);
+      border: 1px solid #294565;
+      margin-bottom: 18px;
+    }
+    .hero h2 { margin-top: 0; font-size: 25px; }
+    .hero p { color: #b8c8dc; line-height: 1.6; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card,.panel {
+      background: #101a2b;
+      border: 1px solid #26364d;
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h3 { color: #55b8ff; margin-top: 0; }
+    .card p { color: #a9bad0; line-height: 1.5; }
+    .panel h2 { margin-top: 0; color: #55b8ff; }
+    label { display: block; margin: 14px 0 7px; }
+    input,select,textarea {
+      width: 100%;
+      padding: 13px;
+      border-radius: 9px;
+      border: 1px solid #354b68;
+      background: #091321;
+      color: white;
+      font-size: 15px;
+    }
+    textarea { min-height: 190px; resize: vertical; }
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 13px 18px;
+      margin-top: 13px;
+      background: #168ee0;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #0874bd; }
+    .secondary { background: #263c58; }
+    .message {
+      margin-top: 12px;
+      color: #8ed0ff;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .settings {
+      color: #b8c8dc;
+      line-height: 1.9;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #7f91a9;
+    }
+    .small { color: #91a5bf; font-size: 13px; }
+  </style>
 </head>
-
 <body>
 
 <header>
-  <h2>🏛️ AI HISTORY STUDIO</h2>
-  <span class="status">● STUDIO</span>
+  <h1>🎬 AI History Studio</h1>
+  <p>Your Personal AI Documentary Creation Studio</p>
 </header>
 
-<main class="container">
+<main>
+  <section class="hero">
+    <h2>Create Professional History Documentaries</h2>
+    <p>
+      Discover famous personalities, historical events, ancient
+      civilizations and untold stories. Create documentary production
+      prompts in Urdu and English.
+    </p>
+    <strong>Daily Schedule: 08:00 AM</strong>
+  </section>
 
-<section class="hero">
-  <h1>History Comes Alive</h1>
-  <p>
-    Create professional historical documentaries
-    with AI video clips, cinematic images and
-    natural storytelling.
-  </p>
-  <div class="time">08:00 AM</div>
-  <p>Daily documentary schedule</p>
-</section>
-
-<h2 class="section-title">🎬 Studio Dashboard</h2>
-
-<div class="grid">
-
-  <div class="card" onclick="showInfo('Daily Documentary')">
-    <div class="icon">📅</div>
-    <h3>Daily Documentary</h3>
-    <p>Automatic daily history story.</p>
-  </div>
-
-  <div class="card" onclick="showInfo('Custom History Creator')">
-    <div class="icon">📚</div>
-    <h3>Custom History Creator</h3>
-    <p>Create a video about any person, country or event.</p>
-  </div>
-
-  <div class="card" onclick="showInfo('AI Video Studio')">
-    <div class="icon">🎥</div>
-    <h3>AI Video Studio</h3>
-    <p>AI-generated clips and cinematic scenes.</p>
-  </div>
-
-  <div class="card" onclick="showInfo('Thumbnail Generator')">
-    <div class="icon">🖼️</div>
-    <h3>Thumbnail Generator</h3>
-    <p>Create three professional thumbnails.</p>
-  </div>
-
-</div>
-
-<section class="panel">
-  <h3>✨ Custom History Creator</h3>
-
-  <input
-    type="text"
-    id="topic"
-    placeholder="Enter person, country or history topic"
-  >
-
-  <select id="category">
-    <option>Famous Personality</option>
-    <option>Country History</option>
-    <option>Historical Story</option>
-    <option>Historical Event</option>
-    <option>Ancient Civilization</option>
-  </select>
-
-  <button class="primary" onclick="createStory()">
-    Create Documentary
-  </button>
-
-  <div id="message" class="message"></div>
-</section>
-
-<section class="panel">
-  <h3>⚙️ Production Settings</h3>
-
-  <div class="settings">
-    <div class="setting">
-      <small>LANGUAGE</small>
-      <b>Urdu + English</b>
+  <section class="grid">
+    <div class="card">
+      <h3>📚 Daily Documentary</h3>
+      <p>Daily historical story planning and documentary production.</p>
     </div>
-
-    <div class="setting">
-      <small>VOICE</small>
-      <b>Male Storytelling</b>
+    <div class="card">
+      <h3>🌍 Custom History Creator</h3>
+      <p>Choose any person, country, event or historical story.</p>
     </div>
-
-    <div class="setting">
-      <small>QUALITY</small>
-      <b>HD 720p</b>
+    <div class="card">
+      <h3>🎥 AI Video Studio</h3>
+      <p>Plan narration, scenes, visuals and subtitles.</p>
     </div>
-
-    <div class="setting">
-      <small>DURATION</small>
-      <b>10–15 Minutes</b>
+    <div class="card">
+      <h3>🖼️ Thumbnail Generator</h3>
+      <p>Prepare three professional thumbnail concepts.</p>
     </div>
+  </section>
 
-    <div class="setting">
-      <small>DAILY VIDEOS</small>
-      <b>One Long Video</b>
+  <section class="panel">
+    <h2>🌍 Custom History Creator</h2>
+    <p class="small">
+      Enter any historical topic to prepare a documentary production prompt.
+    </p>
+
+    <label for="topic">Enter Your Topic</label>
+    <input id="topic" type="text"
+      placeholder="Example: Salahuddin Ayyubi, Ancient Egypt, History of Pakistan">
+
+    <label for="category">Select Category</label>
+    <select id="category">
+      <option value="Famous Personality">Famous Personality</option>
+      <option value="Historical Event">Historical Event</option>
+      <option value="Country History">Country History</option>
+      <option value="Ancient Civilization">Ancient Civilization</option>
+      <option value="Old Story">Old Story</option>
+      <option value="War and Empire">War and Empire</option>
+      <option value="Islamic History">Islamic History</option>
+      <option value="Custom Topic">Other / Custom Topic</option>
+    </select>
+
+    <button type="button" onclick="createStory()">
+      Create Documentary Prompt
+    </button>
+
+    <div id="message" class="message" aria-live="polite"></div>
+
+    <div id="resultArea" style="display:none;margin-top:15px">
+      <label for="generatedPrompt">Your Documentary Prompt</label>
+      <textarea id="generatedPrompt" readonly></textarea>
+      <button type="button" onclick="copyPrompt()">Copy AI Prompt</button>
     </div>
+  </section>
 
-    <div class="setting">
-      <small>STORAGE</small>
-      <b>No Permanent Storage</b>
+  <section class="panel" style="margin-top:18px">
+    <h2>⚙️ Production Settings</h2>
+    <div class="settings">
+      <div>Language: Urdu + English</div>
+      <div>Voice: Male Natural Storytelling</div>
+      <div>Video Quality: HD 720p</div>
+      <div>Duration: 10–15 Minutes</div>
+      <div>Video Type: Long Documentary</div>
+      <div>Thumbnails: 3 concepts per video</div>
+      <div>Daily Schedule: 8:00 AM</div>
+      <div>Permanent App Storage: Disabled</div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="panel">
-  <h3>📥 Video Delivery</h3>
-  <p style="color:#9bb0c9;font-size:13px;line-height:1.7">
-    Your completed documentary will be delivered
-    through a temporary download link with a
-    notification when the generation system is connected.
-  </p>
-</section>
-
-<footer>
-  AI HISTORY STUDIO © 2026
-  <br><br>
-  Professional AI Documentary Creation
-</footer>
-
+  <section class="panel" style="margin-top:18px">
+    <h2>📥 Video Delivery</h2>
+    <p class="settings">
+      The future production system will provide a temporary video
+      download link and a ready notification. You can save the video
+      directly to your Android phone.
+    </p>
+    <p class="small">
+      AI video generation, automatic scheduling and notifications
+      still need a backend and connected AI services.
+    </p>
+  </section>
 </main>
 
-<script>
-function showInfo(name) {
-  alert(name + " module will be connected in the next development steps.");
-}
+<footer>
+  AI History Studio · Documentary Creation Dashboard
+</footer>
 
+<script>
 function createStory() {
   const topic = document.getElementById("topic").value.trim();
   const category = document.getElementById("category").value;
   const message = document.getElementById("message");
 
   if (!topic) {
-    message.textContent = "Please enter a history topic first.";
+    message.textContent = "Please enter a historical topic first.";
+    document.getElementById("topic").focus();
     return;
   }
 
-  message.textContent =
-    "Topic selected: " + topic +
-    " | Category: " + category +
-    ". AI connection is coming in the next step.";
+  const prompt = `You are a professional historical documentary researcher,
+scriptwriter and video director.
+
+DOCUMENTARY TOPIC: ${topic}
+CATEGORY: ${category}
+
+Create a professional 10–15 minute historical documentary.
+
+LANGUAGE:
+Urdu and English.
+
+VOICE:
+Male, natural and engaging storytelling narration.
+
+VIDEO QUALITY:
+HD 720p.
+
+RESEARCH REQUIREMENTS:
+1. Research the historical topic carefully.
+2. Use reliable historical sources.
+3. Separate verified facts from disputed claims.
+4. Do not invent dates, quotations or events.
+5. Include a list of sources for fact-checking.
+
+SCRIPT STRUCTURE:
+1. Powerful opening hook.
+2. Introduction and historical background.
+3. Main story in chronological order.
+4. Important people, places and events.
+5. Turning point and consequences.
+6. Conclusion and memorable ending.
+
+VIDEO PRODUCTION:
+1. Divide the script into short scenes.
+2. Provide narration for every scene.
+3. Suggest relevant historical images and footage.
+4. Suggest AI-generated cinematic video clips.
+5. Suggest camera movement and transitions.
+6. Add suitable subtitles, background music and sound effects.
+7. Clearly label AI-generated historical reenactments.
+8. Never present generated visuals as authentic archival footage.
+
+THUMBNAILS:
+Create three different professional thumbnail concepts.
+Include image description and short title text for each.
+
+FINAL OUTPUT:
+Complete narration script, scene-by-scene visual plan,
+thumbnail concepts and historical source list.`;
+
+  document.getElementById("generatedPrompt").value = prompt;
+  document.getElementById("resultArea").style.display = "block";
+  message.textContent = "Documentary prompt created successfully. Copy it below.";
+}
+
+async function copyPrompt() {
+  const field = document.getElementById("generatedPrompt");
+  const message = document.getElementById("message");
+
+  try {
+    await navigator.clipboard.writeText(field.value);
+    message.textContent = "Prompt copied successfully!";
+  } catch (error) {
+    field.focus();
+    field.select();
+    message.textContent = "Select the text and copy it manually.";
+  }
 }
 </script>
 
