@@ -269,10 +269,332 @@ async function copyPrompt() {
   } catch (error) {
     field.focus();
     field.select();
-    message.textContent = "Select the text and copy it manually.";
+    message.textContent = "Select the text and copy it manually."
+    
+<script>
+function showInfo(name) {
+  const message = document.getElementById("message");
+  if (message) {
+    message.textContent = name + " section selected.";
+  }
+}
+
+function createStory() {
+  const topic = document.getElementById("topic").value.trim();
+  const category = document.getElementById("category").value;
+  const message = document.getElementById("message");
+
+  if (!topic) {
+    message.textContent = "Please enter a topic first.";
+    return;
+  }
+
+  const prompt = `Create a professional historical documentary.
+
+TOPIC: ${topic}
+CATEGORY: ${category}
+
+DURATION: 10 to 15 minutes
+LANGUAGES: Urdu and English
+VOICE: Male, natural storytelling
+QUALITY: HD 720p
+
+REQUIREMENTS:
+1. Research the topic using reliable historical sources.
+2. Start with a powerful introduction.
+3. Write the complete story in chronological order.
+4. Include important people, dates and events.
+5. Separate verified facts from disputed claims.
+6. Write complete narration for a 10-15 minute video.
+7. Divide the documentary into individual scenes.
+8. Suggest historical images and relevant footage.
+9. Suggest AI-generated cinematic video clips.
+10. Clearly label AI reenactments.
+11. Suggest subtitles, music and sound effects.
+12. Create three professional thumbnail concepts.
+13. Provide a list of historical sources.
+
+FINAL OUTPUT:
+Complete documentary script, scene-by-scene video plan,
+three thumbnail concepts and source list.`;
+
+  let result = document.getElementById("generatedPrompt");
+
+  if (!result) {
+    result = document.createElement("textarea");
+    result.id = "generatedPrompt";
+    result.readOnly = true;
+    result.style.cssText =
+      "width:100%;min-height:260px;margin-top:15px;padding:12px;background:#091321;color:white;border:1px solid #354b68;border-radius:9px;";
+    message.insertAdjacentElement("afterend", result);
+
+    const copyButton = document.createElement("button");
+    copyButton.textContent = "Copy AI Prompt";
+    copyButton.type = "button";
+    copyButton.onclick = copyPrompt;
+    result.insertAdjacentElement("afterend", copyButton);
+  }
+
+  result.value = prompt;
+  result.style.display = "block";
+  message.textContent = "Your documentary prompt is ready!";
+}
+
+async function copyPrompt() {
+  const result = document.getElementById("generatedPrompt");
+
+  try {
+    await navigator.clipboard.writeText(result.value);
+    document.getElementById("message").textContent =
+      "Prompt copied successfully!";
+  } catch (error) {
+    result.focus();
+    result.select();
+    document.getElementById("message").textContent =
+      "Please copy the selected text manually.";
+  
+<script>
+function showInfo(name) {
+  const message = document.getElementById("message");
+  if (message) {
+    message.textContent = name + " section selected.";
+  }
+}
+
+function createStory() {
+  const topic = document.getElementById("topic").value.trim();
+  const category = document.getElementById("category").value;
+  const message = document.getElementById("message");
+
+  if (!topic) {
+    message.textContent = "Please enter a topic first.";
+    return;
+  }
+
+  const prompt = `Create a professional historical documentary.
+
+TOPIC: ${topic}
+CATEGORY: ${category}
+
+DURATION: 10 to 15 minutes
+LANGUAGES: Urdu and English
+VOICE: Male, natural storytelling
+QUALITY: HD 720p
+
+REQUIREMENTS:
+1. Research the topic using reliable historical sources.
+2. Start with a powerful introduction.
+3. Write the complete story in chronological order.
+4. Include important people, dates and events.
+5. Separate verified facts from disputed claims.
+6. Write complete narration for a 10-15 minute video.
+7. Divide the documentary into individual scenes.
+8. Suggest historical images and relevant footage.
+9. Suggest AI-generated cinematic video clips.
+10. Clearly label AI reenactments.
+11. Suggest subtitles, music and sound effects.
+12. Create three professional thumbnail concepts.
+13. Provide a list of historical sources.
+
+FINAL OUTPUT:
+Complete documentary script, scene-by-scene video plan,
+three thumbnail concepts and source list.`;
+
+  let result = document.getElementById("generatedPrompt");
+
+  if (!result) {
+    result = document.createElement("textarea");
+    result.id = "generatedPrompt";
+    result.readOnly = true;
+    result.style.cssText =
+      "width:100%;min-height:260px;margin-top:15px;padding:12px;background:#091321;color:white;border:1px solid #354b68;border-radius:9px;";
+    message.insertAdjacentElement("afterend", result);
+
+    const copyButton = document.createElement("button");
+    copyButton.textContent = "Copy AI Prompt";
+    copyButton.type = "button";
+    copyButton.onclick = copyPrompt;
+    result.insertAdjacentElement("afterend", copyButton);
+  }
+
+  result.value = prompt;
+  result.style.display = "block";
+  message.textContent = "Your documentary prompt is ready!";
+}
+
+async function copyPrompt() {
+  const result = document.getElementById("generatedPrompt");
+
+  try {
+    await navigator.clipboard.writeText(result.value);
+    document.getElementById("message").textContent =
+      "Prompt copied successfully!";
+  } catch (error) {
+    result.focus();
+    result.select();
+    document.getElementById("message").textContent =
+      "Please copy the selected text manually.";
+  
+
+<script>
+function showInfo(name) {
+  const message = document.getElementById("message");
+  if (message) {
+    message.textContent = name + " section selected.";
+  }
+}
+
+function createStory() {
+  const topic = document.getElementById("topic").value.trim();
+  const category = document.getElementById("category").value;
+  const message = document.getElementById("message");
+
+  if (!topic) {
+    message.textContent = "Please enter a topic first.";
+    return;
+  }
+
+  const prompt = `Create a professional historical documentary.
+
+TOPIC: ${topic}
+CATEGORY: ${category}
+
+DURATION: 10 to 15 minutes
+LANGUAGES: Urdu and English
+VOICE: Male, natural storytelling
+QUALITY: HD 720p
+
+REQUIREMENTS:
+1. Research the topic using reliable historical sources.
+2. Start with a powerful introduction.
+3. Write the complete story in chronological order.
+4. Include important people, dates and events.
+5. Separate verified facts from disputed claims.
+6. Write complete narration for a 10-15 minute video.
+7. Divide the documentary into individual scenes.
+8. Suggest historical images and relevant footage.
+9. Suggest AI-generated cinematic video clips.
+10. Clearly label AI reenactments.
+11. Suggest subtitles, music and sound effects.
+12. Create three professional thumbnail concepts.
+13. Provide a list of historical sources.
+
+FINAL OUTPUT:
+Complete documentary script, scene-by-scene video plan,
+three thumbnail concepts and source list.`;
+
+  let result = document.getElementById("generatedPrompt");
+
+  if (!result) {
+    result = document.createElement("textarea");
+    result.id = "generatedPrompt";
+    result.readOnly = true;
+    result.style.cssText =
+      "width:100%;min-height:260px;margin-top:15px;padding:12px;background:#091321;color:white;border:1px solid #354b68;border-radius:9px;";
+    message.insertAdjacentElement("afterend", result);
+
+    const copyButton = document.createElement("button");
+    copyButton.textContent = "Copy AI Prompt";
+    copyButton.type = "button";
+    copyButton.onclick = copyPrompt;
+    result.insertAdjacentElement("afterend", copyButton);
+  }
+
+  result.value = prompt;
+  result.style.display = "block";
+  message.textContent = "Your documentary prompt is ready!";
+}
+
+async function copyPrompt() {
+  const result = document.getElementById("generatedPrompt");
+
+  try {
+    await navigator.clipboard.writeText(result.value);
+    document.getElementById("message").textContent =
+      "Prompt copied successfully!";
+  } catch (error) {
+    result.focus();
+    result.select();
+    document.getElementById("message").textContent =
+      "Please copy the selected text manually.";
   }
 }
 </script>
 
-</body>
-</html>
+
+function createStory() {
+  const topic = document.getElementById("topic").value.trim();
+  const category = document.getElementById("category").value;
+  const message = document.getElementById("message");
+
+  if (!topic) {
+    message.textContent = "Please enter a topic first.";
+    return;
+  }
+
+  const prompt = `Create a professional historical documentary.
+
+TOPIC: ${topic}
+CATEGORY: ${category}
+
+DURATION: 10 to 15 minutes
+LANGUAGES: Urdu and English
+VOICE: Male, natural storytelling
+QUALITY: HD 720p
+
+REQUIREMENTS:
+1. Research the topic using reliable historical sources.
+2. Start with a powerful introduction.
+3. Write the complete story in chronological order.
+4. Include important people, dates and events.
+5. Separate verified facts from disputed claims.
+6. Write complete narration for a 10-15 minute video.
+7. Divide the documentary into individual scenes.
+8. Suggest historical images and relevant footage.
+9. Suggest AI-generated cinematic video clips.
+10. Clearly label AI reenactments.
+11. Suggest subtitles, music and sound effects.
+12. Create three professional thumbnail concepts.
+13. Provide a list of historical sources.
+
+FINAL OUTPUT:
+Complete documentary script, scene-by-scene video plan,
+three thumbnail concepts and source list.`;
+
+  let result = document.getElementById("generatedPrompt");
+
+  if (!result) {
+    result = document.createElement("textarea");
+    result.id = "generatedPrompt";
+    result.readOnly = true;
+    result.style.cssText =
+      "width:100%;min-height:260px;margin-top:15px;padding:12px;background:#091321;color:white;border:1px solid #354b68;border-radius:9px;";
+    message.insertAdjacentElement("afterend", result);
+
+    const copyButton = document.createElement("button");
+    copyButton.textContent = "Copy AI Prompt";
+    copyButton.type = "button";
+    copyButton.onclick = copyPrompt;
+    result.insertAdjacentElement("afterend", copyButton);
+  }
+
+  result.value = prompt;
+  result.style.display = "block";
+  message.textContent = "Your documentary prompt is ready!";
+}
+
+async function copyPrompt() {
+  const result = document.getElementById("generatedPrompt");
+
+  try {
+    await navigator.clipboard.writeText(result.value);
+    document.getElementById("message").textContent =
+      "Prompt copied successfully!";
+  } catch (error) {
+    result.focus();
+    result.select();
+    document.getElementById("message").textContent =
+      "Please copy the selected text manually.";
+  
+
+
